@@ -3,23 +3,26 @@
 
 exec > /var/log/user-data.log 2>&1
 
-# Update the ubuntu machine
-sudo apt update -y
+# Update Ubuntu
+apt update -y
 
-# Install nodejs in the machine
-sudo apt install nodejs -y
+# Install required packages
+apt install -y git nodejs npm
 
-# Install npm in the machine
-sudo apt install npm -y
+# Install PM2 globally
+npm install -g pm2
 
-# Clone the repository
+# Clone repository
 git clone https://github.com/Vishwas-Dev/AWS-Project.git /home/ubuntu/project
 
-# cd in the folder
-cd /home/ubuntu/project
+# Navigate to project
+cd /home/ubuntu/project || exit 1
 
-# install packages
-sudo npm install
+# Install dependencies
+npm install
 
-# turn up the server
-sudo npx pm2 start index.js
+# Start Node.js application
+pm2 start index.js
+
+# Save PM2 process list
+pm2 save
