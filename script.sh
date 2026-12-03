@@ -13,7 +13,7 @@ sudo apt install nodejs -y
 sudo apt install npm -y
 
 # Clone the repository
-git clone https://github.com/Vishwas-Dev/AWS-Project.git/home/ubuntu/project
+git clone https://github.com/Vishwas-Dev/AWS-Project.git /home/ubuntu/project
 
 # cd in the folder
 cd /home/ubuntu/project
