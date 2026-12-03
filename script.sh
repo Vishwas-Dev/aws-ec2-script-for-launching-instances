@@ -1,4 +1,3 @@
-
 #!/bin/bash
 
 exec > /var/log/user-data.log 2>&1
@@ -6,10 +5,16 @@ exec > /var/log/user-data.log 2>&1
 # Update Ubuntu
 apt update -y
 
-# Install required packages
-apt install -y git nodejs npm
+# Install Git
+apt install git -y
 
-# Install PM2 globally
+# Install Node.js
+apt install nodejs -y
+
+# Install npm
+apt install npm -y
+
+# Install PM2
 npm install -g pm2
 
 # Clone repository
@@ -21,8 +26,7 @@ cd /home/ubuntu/project || exit 1
 # Install dependencies
 npm install
 
-# Start Node.js application
+# Start application
 pm2 start index.js
 
-# Save PM2 process list
 pm2 save
