@@ -2,7 +2,7 @@
 
 exec > /var/log/user-data.log 2>&1
 
-# Update Ubuntuu
+# Update Ubuntu
 apt update -y
 
 # Install Git
